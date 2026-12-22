@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_firstapp/pages/area_circle_page.dart';
 import 'package:flutter_firstapp/pages/arithmetic_page.dart';
 import 'package:flutter_firstapp/pages/simple_intrest_page.dart';
@@ -6,15 +5,16 @@ import 'package:flutter_firstapp/pages/studentdetailpages.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
-  const new({super.key});
+  const DashboardPage({super.key});
 
   @override
-  State<DashboardPage> createState() => Dashboard();
+  State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class Dashboard extends State<DashboardPage> {
-  int _selectdIndex= 0;
-  List<Widget>LstBottomScreen=[
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _bottomScreens = const [
     const AreaCirclePage(),
     const ArithmeticPage(),
     const SimpleIntrestPage(),
@@ -28,7 +28,7 @@ class Dashboard extends State<DashboardPage> {
         title: Text("Dashboard"),
         centerTitle: true,
       ),
-      body: LstBottomScreen[_selectdIndex],
+      body: _bottomScreens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: const[
@@ -49,10 +49,10 @@ class Dashboard extends State<DashboardPage> {
         backgroundColor: Colors.blue,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.black,
-        currentIndex: _selectdIndex,
-        onTap: (index){
+        currentIndex: _selectedIndex,
+        onTap: (index) {
           setState(() {
-            _selectdIndex=index;
+            _selectedIndex = index;
           });
         },
         ),
